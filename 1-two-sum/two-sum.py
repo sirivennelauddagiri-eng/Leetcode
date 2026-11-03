@@ -5,4 +5,4 @@ class Solution(object):
             c = target - nums[i]
             if c in mp:
                 return [mp[c],i]
-            mp[nums[i]]=i
+            mp[nums[i]] = i
