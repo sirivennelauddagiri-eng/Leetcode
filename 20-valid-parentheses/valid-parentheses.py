@@ -2,7 +2,7 @@ class Solution:
     def isValid(self, s: str) -> bool:
         st = []
         for i in s:
-            if i == '[' or i == '(' or i == '{':
+            if i == '(' or i == '{' or i == '[':
                 st.append(i)
             else:
                 if not st:
@@ -10,9 +10,8 @@ class Solution:
                 top = st.pop()
                 if i == ')' and top != '(':
                     return False
-                if i == ']' and top != '[':
-                    return False
                 if i == '}' and top != '{':
                     return False
+                if i == "]" and top != '[':
+                    return False
         return len(st) == 0
-        
