@@ -7,13 +7,14 @@ class Solution:
             else:
                 b = st.pop()
                 a = st.pop()
-                if i == "+":
-                    st.append(a+b)
-                elif i == "-":
-                    st.append(a-b)
-                elif i == "*":
-                    st.append(a*b)
-                elif i == "/":
-                    st.append(int(a/b))
+                match i:
+                    case "+":
+                        st.append(a+b)
+                    case "-":
+                        st.append(a-b)
+                    case "*":
+                        st.append(a*b)
+                    case "/":
+                        st.append(int(a/b))
         return st[-1]
 
