@@ -7,11 +7,14 @@
 class Solution:
     def postorderTraversal(self, root: TreeNode | None) -> list[int]:
         res = []
-        def postorder(node):
-            if node is None:
-                return
-            postorder(node.left)
-            postorder(node.right)
-            res.append(node.val)
-        postorder(root)
-        return res
+        st = [root]
+        if root == None:
+            return res
+        while st:
+            curr = st.pop()
+            res.append(curr.val)
+            if curr.left != None:
+                st.append(curr.left)
+            if curr.right != None:
+                st.append(curr.right)
+        return res[::-1]
