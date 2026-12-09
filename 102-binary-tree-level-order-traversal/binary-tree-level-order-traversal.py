@@ -4,16 +4,30 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
+from collections import deque
+
+
 class Solution:
-    def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
-        res = []
-        def dfs(node,level):
-            if not node:
-                return
-            if level == len(res):
-                res.append([])
-            res[level].append(node.val)
-            dfs(node.left,level+1)
-            dfs(node.right,level+1)
-        dfs(root,0)
-        return res
+    def levelOrder(self, root):
+        if not root:
+            return []
+
+        q = deque([root])
+        result = []
+
+        while q:
+            level = []
+
+            for i in range(len(q)):
+                node = q.popleft()
+                level.append(node.val)
+
+                if node.left:
+                    q.append(node.left)
+
+                if node.right:
+                    q.append(node.right)
+
+            result.append(level)
+
+        return result
