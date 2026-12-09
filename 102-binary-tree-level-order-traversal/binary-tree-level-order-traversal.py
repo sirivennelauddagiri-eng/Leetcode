@@ -4,30 +4,26 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
-
-
-
 class Solution:
     def levelOrder(self, root):
+        res = []
         if not root:
-            return []
-
+            return res
         q = deque([root])
-        result = []
 
         while q:
             level = []
+            n = len(q)
 
-            for i in range(len(q)):
+            for i in range(n):
                 node = q.popleft()
                 level.append(node.val)
 
                 if node.left:
                     q.append(node.left)
-
                 if node.right:
                     q.append(node.right)
+            res.append(level)
+        return res
 
-            result.append(level)
-
-        return result
+        
