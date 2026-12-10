@@ -17,9 +17,9 @@ class Solution:
                 return root.right
             if root.right is None:
                 return root.left
-            curr = root.right
-            while curr.left:
-                curr = curr.left
+            curr = root.left
+            while curr.right:
+                curr = curr.right
             root.val = curr.val
-            root.right = self.deleteNode(root.right,curr.val)
+            root.left = self.deleteNode(root.left,curr.val)
         return root
