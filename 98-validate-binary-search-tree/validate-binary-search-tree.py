@@ -6,15 +6,12 @@
 #         self.right = right
 class Solution:
     def isValidBST(self, root):
-        def check(node, low, high):
+        def check(node, l, h):
             if not node:
                 return True
-
-            if node.val <= low or node.val >= high:
+            if node.val <= l or node.val >= h:
                 return False
-
-            return (check(node.left, low, node.val) and
-                    check(node.right, node.val, high))
-
-        return check(root, float('-inf'), float('inf'))
+            return(check(node.left,l,node.val)
+                    and check(node.right,node.val,h))
+        return check(root,float('-inf'),float('inf'))
         
