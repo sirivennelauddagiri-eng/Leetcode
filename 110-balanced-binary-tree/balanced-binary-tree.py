@@ -4,23 +4,24 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
+
 class Solution:
-    def isBalanced(self, root: TreeNode | None) -> bool:
-        if not root:
-            return True
+    def isBalanced(self, root):
         def height(node):
             if not node:
                 return 0
 
             left = height(node.left)
+            if left == -1:
+                return -1
+
             right = height(node.right)
+            if right == -1:
+                return -1
+
+            if abs(left - right) > 1:
+                return -1
 
             return 1 + max(left, right)
 
-        left_height = height(root.left)
-        right_height = height(root.right)
-
-        if abs(left_height - right_height) > 1:
-            return False
-
-        return self.isBalanced(root.left) and self.isBalanced(root.right)
+        return height(root) != -1
