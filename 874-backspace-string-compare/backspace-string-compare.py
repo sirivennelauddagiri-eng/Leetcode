@@ -3,7 +3,7 @@ class Solution:
         st1 = []
         st2 = []
         for i in s:
-            if i == '#':
+            if  i == '#':
                 if st1:
                     st1.pop()
             else:
@@ -14,5 +14,4 @@ class Solution:
                     st2.pop()
             else:
                 st2.append(j)
-
         return st1 == st2
